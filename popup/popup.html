@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devin Pilot</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Devin Pilot</h1>
+        <button id="settings-btn" title="Settings">⚙</button>
+      </header>
+
+      <section id="settings-panel" class="hidden">
+        <label for="api-key-input">Devin API Key</label>
+        <input
+          id="api-key-input"
+          type="password"
+          placeholder="dv-..."
+          autocomplete="off"
+        />
+        <button id="save-key-btn">Save</button>
+      </section>
+
+      <section id="main-panel">
+        <textarea
+          id="instruction"
+          placeholder="e.g. Fill out the signup form with test data"
+          rows="3"
+        ></textarea>
+        <button id="run-btn">Run</button>
+      </section>
+
+      <section id="status-panel" class="hidden">
+        <div id="status-text"></div>
+        <div id="action-log"></div>
+      </section>
+    </div>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
