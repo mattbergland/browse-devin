@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devin Pilot — Bookmarklet</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d10;
+        --card: #15181d;
+        --line: #262b33;
+        --text: #e7ebf0;
+        --muted: #9aa4b2;
+        --accent: #6d8bff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+      h1 { font-size: 28px; margin: 0 0 6px; }
+      .sub { color: var(--muted); margin: 0 0 32px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        margin: 18px 0;
+      }
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #0b0d10;
+        font-weight: 700;
+        font-size: 14px;
+        margin-right: 8px;
+      }
+      h2 { font-size: 18px; margin: 0 0 10px; display: flex; align-items: center; }
+      .bm {
+        display: inline-block;
+        background: linear-gradient(180deg, #7d99ff, #5a78f0);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: 1px solid #45599c;
+        cursor: grab;
+        user-select: none;
+      }
+      .bm:active { cursor: grabbing; }
+      code, kbd {
+        background: #0e1115;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 13px;
+      }
+      .muted { color: var(--muted); }
+      ul { padding-left: 20px; }
+      .warn {
+        border-left: 3px solid #d9a441;
+        background: #1c1810;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 14px;
+        color: #e6d6b0;
+        font-size: 14px;
+      }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Devin Pilot</h1>
+      <p class="sub">
+        Let Devin act on the page you're viewing — no extension install required.
+        Works on internal, logged-in tools where extensions are blocked.
+      </p>
+
+      <div class="card">
+        <h2><span class="step-num">1</span>Add the button to your bookmarks bar</h2>
+        <p class="muted">
+          Drag this button up to your bookmarks bar. (Show the bar first with
+          <kbd>Ctrl/⌘ + Shift + B</kbd> if it's hidden.)
+        </p>
+        <p style="margin: 18px 0;">
+          <a class="bm" href="__BOOKMARKLET_HREF__">⛵ Devin Pilot</a>
+        </p>
+        <p class="muted" style="font-size: 13px;">
+          Can't drag it? Right-click your bookmarks bar → <em>Add page / New bookmark</em>,
+          name it "Devin Pilot", and for the URL paste the contents of
+          <a href="/bookmarklet.js" target="_blank">this file</a> prefixed with
+          <code>javascript:</code> — or just ask me and I'll walk you through it.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step-num">2</span>Open the tool you want to automate</h2>
+        <p class="muted">
+          Go to the internal dashboard / page you're logged into. Click the
+          <strong>Devin Pilot</strong> bookmark. A small control window pops up.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step-num">3</span>Paste your Devin API key (one time)</h2>
+        <p class="muted">
+          In the popup, paste your Devin API key from
+          <a href="https://app.devin.ai/settings" target="_blank">app.devin.ai/settings</a>.
+          It's saved only in your own browser and sent straight to Devin — never stored on this server.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step-num">4</span>Tell Devin what to do</h2>
+        <p class="muted">
+          Type an instruction (e.g. <em>"Fill the email field with test@example.com and click Submit"</em>)
+          and hit <strong>Run</strong>. Devin reads the page, decides the steps, and Pilot performs them.
+        </p>
+        <div class="warn">
+          <strong>If nothing happens on a particular page:</strong> some high-security
+          sites block injected scripts entirely. Tell me which site and I'll help find a fix.
+        </div>
+      </div>
+
+      <p class="muted" style="font-size: 13px; margin-top: 28px;">
+        Source &amp; docs:
+        <a href="https://github.com/mattbergland/browse-devin" target="_blank">github.com/mattbergland/browse-devin</a>
+      </p>
+    </main>
+  </body>
+</html>

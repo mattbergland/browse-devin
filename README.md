@@ -51,7 +51,42 @@ content/        → Content script (DOM capture + action execution)
 background/     → Service worker (Devin API calls + orchestration)
 icons/          → Extension icons
 manifest.json   → Chrome extension manifest (v3)
+relay/          → No-install "bookmarklet edition" (see below)
 ```
+
+## No-install option: the bookmarklet edition
+
+If your environment blocks installing Chrome extensions (common on locked-down
+work machines), use the **bookmarklet** instead. It delivers the same "tell
+Devin what to do on this page" experience as a single bookmark — no install, no
+developer mode.
+
+It's built to survive strict Content-Security-Policy on internal tools: the
+bookmarklet only reads the page and performs actions on it, while every network
+call to the Devin API happens from a small hosted **controller** popup on the
+relay's own origin (communication is via `postMessage`). That sidesteps the
+page's `connect-src` CSP.
+
+```
+relay/app/main.py          → FastAPI: Devin API proxy + serves the pages below
+relay/app/bookmarklet.js   → The bookmarklet source (runs on the target page)
+relay/app/templates/
+  install.html             → "drag-to-bookmarks-bar" install page (served at /)
+  controller.html          → popup UI: key, instruction, talks to Devin
+```
+
+Run locally:
+
+```
+cd relay
+python -m venv .venv && . .venv/bin/activate
+pip install -e .
+uvicorn app.main:app --reload
+# open http://127.0.0.1:8000 and drag the button to your bookmarks bar
+```
+
+Use `DEMO` as the API key to try the whole pipeline with canned actions (fills
+the first text field + clicks the first button) without making a Devin call.
 
 ## Limitations (v0.1)
 
